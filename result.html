@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RIASEC Test Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .result-box {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 600px;
+      text-align: center;
+      animation: pop 0.6s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h2 {
+      color: #FF5E6C;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    h3 {
+      color: #6A0572;
+      margin-top: 20px;
+    }
+    p {
+      font-size: 20px;
+      margin: 8px 0;
+      color: #555;
+    }
+    #recommendations p {
+      margin: 10px 0;
+      font-size: 18px;
+      background: #ffe0ec;
+      padding: 8px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 80%;
+    }
+    #definitionText {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #666;
+      background: #e8f0fe;
+      padding: 15px;
+      border-radius: 15px;
+    }
+    .btn {
+      margin-top: 30px;
+      padding: 14px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .feedback-btn {
+      background-color: #f37e69;
+      color: white;
+    }
+    .feedback-btn:hover {
+      background-color: #ef6040;
+    }
+  </style>
+</head>
+<body>
+
+<div class="result-box">
+  <h2>🎯 Your RIASEC Result</h2>
+  <p id="resultText"></p>
+
+  <div id="definitionText"></div>
+
+  <h3>Recommended Professions 🎉</h3>
+  <div id="recommendations"></div>
+
+  <!-- Feedback Button -->
+  <button class="btn feedback-btn" onclick="goToFeedback()">✉️ Give Feedback</button>
+</div>
+
+<script>
+  // Get result and recommendations from localStorage
+  const result = localStorage.getItem("personalityType");
+  const recommendations = JSON.parse(localStorage.getItem("careerRecommendations"));
+
+  document.getElementById("resultText").innerText = `You are: ${result}`;
+
+  // Personality Definitions
+  const definitions = {
+    "Artistic 🎨": "Creative, imaginative people who love self-expression through art, music, writing, or design!",
+    "Realistic 😄": "Practical, hands-on individuals who enjoy working with tools, machines, and the outdoors!",
+    "Investigative 🧐": "Curious thinkers who love research, analyzing problems, and understanding how things work!",
+    "Enterprising 💼": "Energetic leaders who enjoy persuading, selling, managing, and starting new projects!",
+    "Social 🥰": "Caring, helpful people who enjoy teaching, counseling, supporting, and connecting with others!",
+    "Conventional 📚": "Organized individuals who prefer structured tasks, working with data, and managing systems!"
+  };
+
+  document.getElementById("definitionText").innerText = definitions[result] || "No definition found.";
+
+  // Display recommendations
+  const recommendationsDiv = document.getElementById("recommendations");
+  if (recommendations && recommendations.length > 0) {
+    recommendationsDiv.innerHTML = recommendations.map(job => `<p>${job}</p>`).join("");
+  } else {
+    recommendationsDiv.innerHTML = "<p>No recommendations available.</p>";
+  }
+
+  function goToFeedback() {
+    window.location.href = "feedback.html"; // Redirect to your feedback page
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+

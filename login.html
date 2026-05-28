@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIASEC Login/Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login1.css">
+
+  <!-- Firebase App (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <!-- Firebase Authentication (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <!-- Firebase Realtime Database (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <script>
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAyC_KaFrPNHiexaMvlIh8if-ngCQAL3xU",
+      authDomain: "riasec-auth.firebaseapp.com",
+      projectId: "riasec-auth",
+      storageBucket: "riasec-auth.appspot.com",
+      messagingSenderId: "424064426173",
+      appId: "1:424064426173:web:d621ebcd1fa6378b1297d4",
+      measurementId: "G-XECV1YDN0K"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db   = firebase.database();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <h1>Welcome Scholar👋</h1>
+      <p>Discover your RIASEC personality & career path</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="form-box">
+        <!-- LOGIN FORM -->
+        <form id="login" class="input-group">
+          <input type="email" class="input-field" placeholder="Email" name="email" required>
+          <input type="password" class="input-field" placeholder="Password" name="password" required>
+          <button type="submit" class="submit-btn">Login</button>
+        </form>
+
+        <!-- REGISTER FORM (initially hidden) -->
+        <form id="register" class="input-group" style="display: none;">
+          <input type="text" class="input-field" placeholder="Full Name" name="fullname" required>
+          <input type="date" class="input-field" name="dob" required>
+          <select class="input-field" name="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+          <input type="email" class="input-field" placeholder="Email" name="email" required>
+          <input type="password" class="input-field" placeholder="Password" name="password" required>
+          <input type="tel" class="input-field" placeholder="Phone Number" name="phone" required>
+          <button type="submit" class="submit-btn">Register</button>
+        </form>
+      </div>
+
+      <div class="button-box">
+        <button type="button" class="toggle-btn" onclick="showLogin()">Login</button>
+        <button type="button" class="toggle-btn" onclick="showRegister()">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login1.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RIASEC Feedback</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <!-- Firebase Configuration and Initialization -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC8fHGPUonOqdDknPrfGIvzNk5zHykUM_0",
+      authDomain: "riasec-feedback.firebaseapp.com",
+      databaseURL: "https://riasec-feedback-default-rtdb.firebaseio.com",
+      projectId: "riasec-feedback",
+      storageBucket: "riasec-feedback.firebasestorage.app",
+      messagingSenderId: "642352434029",
+      appId: "1:642352434029:web:a9faac126db943931b6864",
+      measurementId: "G-W0C1W7B85L"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+
+  <style>
+    /* --- Your CSS --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #FEE2F8, #FECACA);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      color: #333;
+    }
+    .page-title { font-size: 2.5rem; font-weight: 600; margin-bottom: 1.5rem; color: #333; text-shadow: 1px 1px 3px rgba(0,0,0,0.1); }
+    .feedback-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h2 { font-size: 2rem; margin-bottom: 0.5rem; color: #333; }
+    p { margin-bottom: 1.5rem; color: #555; }
+    .feedback-form input, .feedback-form textarea {
+      width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: none;
+      border-radius: 20px; font-size: 1rem; background: #d2d7dbd6;
+    }
+    .feedback-form button {
+      padding: 0.75rem 1.5rem; background: #b3ebe9; color: #333;
+      border: none; border-radius: 20px; font-weight: 600;
+      cursor: pointer; transition: background 0.3s ease;
+    }
+    .feedback-form button:hover { background: #75d095; }
+    .rating-section { margin-top: 2rem; }
+    .rating-section h3 { margin-bottom: 0.5rem; color: #333; }
+    .stars { font-size: 2rem; cursor: pointer; color: #a39090; }
+    .star.active { color: #f9d006; text-shadow: 0 0 5px rgba(255, 105, 180, 0.4); }
+    .review-msg { margin-top: 1rem; font-style: italic; color: #4b5563; }
+  </style>
+</head>
+
+<body>
+  <h1 class="page-title">Feedback🎉</h1>
+
+  <div class="feedback-container">
+    <h2>We value your thoughts!</h2>
+    <p>Let us know how your RIASEC experience was 😊</p>
+
+    <form id="feedbackForm" class="feedback-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="4" placeholder="Your Feedback" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="rating-section">
+      <h3>Rate Your Test✨</h3>
+      <div class="stars">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+      <p class="review-msg" id="reviewMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    // 🌟 Star Rating Logic
+    const stars = document.querySelectorAll(".star");
+    const reviewMessage = document.getElementById("reviewMessage");
+    let currentRating = 0;
+
+    stars.forEach((star) => {
+      star.addEventListener("click", () => {
+        currentRating = parseInt(star.dataset.value);
+        stars.forEach((s) => s.classList.remove("active"));
+        for (let i = 0; i < currentRating; i++) {
+          stars[i].classList.add("active");
+        }
+
+        const messages = {
+          1: "Hmm... sounds like we’ve got work to do. Thanks for being honest!",
+          2: "Thanks for the feedback. We’re working on leveling up!",
+          3: "Appreciate the words. We’ll keep making it better!",
+          4: "Yay! So glad you enjoyed it 💖",
+          5: "Whoa! We're doing a happy dance right now 💃✨"
+        };
+        reviewMessage.textContent = messages[currentRating] || "";
+      });
+    });
+
+    // ✨ Form Submission to Firebase and Redirect
+    const fbForm = document.querySelector('#feedbackForm');
+    fbForm.addEventListener('submit', async (e) => {
+      e.preventDefault(); // prevent form default
+
+      const name = fbForm.querySelector('input[name="name"]').value.trim();
+      const email = fbForm.querySelector('input[name="email"]').value.trim();
+      const message = fbForm.querySelector('textarea[name="message"]').value.trim();
+
+      const feedbackData = {
+        name,
+        email,
+        message,
+        rating: currentRating,
+        timestamp: Date.now()
+      };
+
+      try {
+        await db.ref('feedbacks').push(feedbackData);
+        // After saving feedback, redirect to thank you page
+        window.location.href = "thankyou.html"; 
+      } catch (err) {
+        console.error('Error submitting feedback:', err);
+        alert('Could not send feedback: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

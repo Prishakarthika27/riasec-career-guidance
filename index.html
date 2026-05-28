@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RIASEC Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #A1C4FD, #C2E9FB);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: white;
+      padding: 20px 60px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 3.9rem;
+      font-weight: bold;
+      color: #38b6ff;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38b6ff;
+    }
+
+    .home-container {
+      background-color: white;
+      padding: 70px 60px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 900px;
+      margin-top: 200px;
+      text-align: center;
+    }
+
+    .home-container h1 {
+      font-size: 3rem;
+      color: #333;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #38b6ff, #ff8a7a);
+      background-clip: text;
+     
+    }
+
+    .home-container p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .personality-result {
+      background-color: #f0f4ff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .personality-result h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .personality-result p {
+      font-weight: bold;
+      color: #444;
+    }
+
+    .start-btn {
+      padding: 12px 28px;
+      font-size: 1rem;
+      background: #38b6ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .start-btn:hover {
+      background: #2ea2e3;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">RIASEC🎗️</div>
+    <div class="nav-links">
+        <a href="login.html">Login</a>  
+      <a href="index.html">Home</a>
+      <a href="about us.html">About</a>
+      <a href="instructions.html">Test</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="thankyou.html"></a>
+    </div>
+  </nav>
+
+  <div class="home-container">
+    <h1 id="welcome-message">Welcome Scholar🤗</h1>
+    <p>Discover your RIASEC personality and find career paths that match your strengths.</p>
+
+  
+
+    <button class="start-btn" id="start-test-btn">Start RIASEC Test</button>
+  </div>
+
+  <script>
+    // Update name if stored from login
+    document.addEventListener('DOMContentLoaded', function () {
+      const userName = localStorage.getItem('userName');
+      if (userName) {
+        document.getElementById('welcome-message').innerText = `Welcome, ${userName}!`;
+      }
+
+      // Redirect to test
+      document.getElementById('start-test-btn').addEventListener('click', function () {
+        window.location.href = "instructions.html";
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+

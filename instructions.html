@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RIASEC Test Instructions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #FDCB82, #FFEDBC);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 70vh;
+      padding: 4rem 1rem;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #333;
+      margin-top: 80px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem 2.5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      max-width: 600px;
+      margin-top: 100px;
+      width: 100%;
+    }
+
+    .instruction-list {
+      list-style: decimal inside;
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.8;
+      padding-left: 0;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      background-color: #75d095;
+      color: white;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      display: block;
+      margin: 0 auto;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Welcome to the RIASEC Test 📑</div>
+
+  <div class="container">
+    <ul class="instruction-list">
+      <li> This test helps you discover careers based on your personality type.</li>
+      <li> It has <strong>2 levels</strong>, each with <strong>21 questions</strong>.</li>
+      <li> Read each question and answer honestly based on your first instinct.</li>
+      <li> You'll choose from: <strong>Agree 👍</strong>, <strong>Neutral 😐</strong>, or <strong>Disagree 👎</strong>.</li>
+      <li> At the end, you'll get career suggestions and a chance to give feedback.</li>
+    </ul>
+    <button onclick="location.href='level 1.html'">Let's Go 🚀</button>
+  </div>
+</body>
+</html>
+

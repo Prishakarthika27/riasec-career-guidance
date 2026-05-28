@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RIASEC Test - Level 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #C2E9FB, #A1C4FD);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      padding: 2rem;
+    }
+    .level-heading {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    .test-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+    .question {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: #444;
+    }
+    .buttons button {
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .agree { background-color: #75d095; color: #fff; }
+    .neutral { background-color: #facc15; color: #333; }
+    .disagree { background-color: #f87171; color: #fff; }
+    .buttons button:hover {
+      transform: scale(1.05);
+    }
+    #feedback {
+      display: none;
+      margin-top: 20px;
+      color: #333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="level-heading">RIASEC Test 📑</div>
+
+  <div class="test-container">
+    <h2>Level 2</h2>
+    <div class="question" id="question">Loading question...</div>
+    <div class="buttons">
+      <button class="agree" onclick="handleAnswer('agree')">Agree</button>
+      <button class="neutral" onclick="handleAnswer('neutral')">Neutral</button>
+      <button class="disagree" onclick="handleAnswer('disagree')">Disagree</button>
+    </div>
+    <div id="feedback">Saving your results...</div>
+  </div>
+
+  <script>
+    const questions = [
+      "I enjoy repairing things.", "I like to create art or music.", "Helping others is fulfilling for me.",
+      "I enjoy analyzing data.", "I like working in structured environments.", "I enjoy mentoring others.",
+      "I like gardening or nature work.", "I enjoy acting or performing.", "I find psychology interesting.",
+      "I love working with machines.", "I enjoy organizing documents.", "I like coordinating group tasks.",
+      "I enjoy chemistry and lab work.", "I like sketching ideas.", "I am empathetic to others.",
+      "I like solving puzzles.", "I enjoy managing databases.", "I like giving motivational speeches.",
+      "I enjoy fixing tech gadgets.", "I like web designing.", "I value emotional connections."
+    ];
+
+    let currentQuestion = 0;
+    const responses = [];
+    const questionElement = document.getElementById("question");
+
+    function showQuestion() {
+      if (currentQuestion < questions.length) {
+        questionElement.textContent = questions[currentQuestion];
+      } else {
+        showResults();
+      }
+    }
+
+    function handleAnswer(answer) {
+      responses.push({ question: questions[currentQuestion], answer });
+      currentQuestion++;
+      showQuestion();
+    }
+
+    function calculateResults() {
+      const resultScores = {
+        "Artistic 🎨": 0,
+        "Investigative 🧐": 0,
+        "Realistic 😄": 0,
+        "Enterprising 💼": 0,
+        "Social 🥰": 0,
+        "Conventional 📚": 0,
+      };
+
+      responses.forEach(({ question, answer }) => {
+        if (answer === 'agree') {
+          if (question.includes('create') || question.includes('art') || question.includes('music') || question.includes('sketch')) {
+            resultScores["Artistic 🎨"]++;
+          } else if (question.includes('analyzing') || question.includes('data') || question.includes('psychology') || question.includes('chemistry') || question.includes('puzzles')) {
+            resultScores["Investigative 🧐"]++;
+          } else if (question.includes('repairing') || question.includes('machines') || question.includes('gardening') || question.includes('fixing')) {
+            resultScores["Realistic 😄"]++;
+          } else if (question.includes('motivational') || question.includes('coordinating') || question.includes('managing')) {
+            resultScores["Enterprising 💼"]++;
+          } else if (question.includes('helping') || question.includes('mentoring') || question.includes('emotional')) {
+            resultScores["Social 🥰"]++;
+          } else if (question.includes('') || question.includes('documents') || question.includes('databases') || question.includes('organizing')) {
+            resultScores["Conventional 📚"]++;
+          }
+        }
+      });
+
+      const maxScore = Math.max(...Object.values(resultScores));
+      const result = Object.keys(resultScores).find(key => resultScores[key] === maxScore);
+
+      return { result, recommendations: getRecommendations(result) };
+    }
+
+    function getRecommendations(result) {
+      switch (result) {
+        case 'Artistic 🎨':
+          return ['🎤 Communications', '💄 Cosmetology', '🎭 Fine and Performing Arts', '📸 Photography', '📻 Radio and TV', '🛋️ Interior Design', '🏛️ Architecture'];
+        case 'Investigative 🧐':
+          return ['🐠 Marine Biology', '🛠️ Engineering', '⚗️ Chemistry', '🦓 Zoology', '🩺 Medical and Surgery', '🛒 Consumer Economics', '🧠 Psychology'];
+        case 'Realistic 😄':
+          return ['🔧 Engineering', '🌾 Agriculture', '🩹 Health Assistant', '💻 Computers', '🏗️ Construction', '🔩 Mechanic', '🍽️ Food and Hospitality'];
+        case 'Enterprising 💼':
+          return ['👗 Fashion Merchandising', '🏡 Real Estate', '📈 Marketing/Sales', '⚖️ Law', '🧑‍⚖️ Political Science', '🌍 International Trade', '🏦 Banking/Finance'];
+        case 'Social 🥰':
+          return ['🧘 Physical Therapy', '🧠 Counseling', '👩‍⚕️ Nursing', '✈️ Travel', '📢 Advertising', '🗣️ Public Relations', '🎓 Education'];
+        case 'Conventional 📚':
+          return ['🧾 Accounting', '🏛️ Court Reporting', '🛡️ Insurance', '🗂️ Administration', '📋 Medical Records', '🏦 Banking', '💾 Data Processing'];
+        default:
+          return ['❗ No recommendations available'];
+      }
+    }
+
+    function showResults() {
+      const { result, recommendations } = calculateResults();
+      document.getElementById('feedback').style.display = 'block';
+
+      fetch('/save-results', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ result, recommendations })
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Result saved:', data);
+        localStorage.setItem('personalityType', result);
+        localStorage.setItem('careerRecommendations', JSON.stringify(recommendations));
+        window.location.href = 'result.html';
+      })
+      .catch(error => {
+        console.error('Error saving result:', error);
+        window.location.href = 'result.html'; // Redirect even if error
+      });
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+  
